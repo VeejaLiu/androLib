@@ -99,8 +99,14 @@ namespace androLib.UI.GuideBook {
 					GuideBookPanel.Append(DisplayedPannel);
 					SoundEngine.PlaySound(SoundID.MenuOpen);
 				};
+				modIconButton.OnDraw += (UIElement affectedElement) => {
+                    if (affectedElement.IsMouseHovering) {
+                        Main.hoverItemName = guideBook.ModName.AddSpaces();
+                        Main.mouseText = true;
+                    }
+                };
 
-				GuideBookPanel.Append(modIconButton);
+                GuideBookPanel.Append(modIconButton);
 				buttonCount++;
 			}
 		}
