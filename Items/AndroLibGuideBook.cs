@@ -1,4 +1,5 @@
 ﻿using androLib.Common.Utility;
+using androLib.Localization;
 using androLib.UI.GuideBook;
 using System;
 using System.Collections.Generic;
@@ -12,8 +13,15 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 namespace androLib.Items {
-	internal class AndroLibGuideBook : ModItem {
-		public override void SetDefaults() {
+	public class AndroLibGuideBook : AndroModItem {
+		public override List<WikiTypeID> WikiItemTypes => [];
+        public override string Artist => "";
+        public override string Designer => "andro951";
+
+        protected override Action<ModItem, string, string> AddLocalizationTooltipFunc => LocalizationDataStaticMethods.AddLocalizationTooltip;
+		public override string LocalizationTooltip =>
+			"Right click while in your inventory to open.";
+        public override void SetDefaults() {
 			Item.consumable = false;
 			Item.maxStack = 1;
 			Item.value = 0;
@@ -23,7 +31,7 @@ namespace androLib.Items {
 		public override void RightClick(Player player) {
 			GuideBookPlayer.DisplayingGuideBook = !GuideBookPlayer.DisplayingGuideBook;
 		}
-	}
+    }
 	public class GuideBookPlayer : ModPlayer {
 		private bool recievedGuideBook = false;
 		public static bool DisplayingGuideBook = false;
