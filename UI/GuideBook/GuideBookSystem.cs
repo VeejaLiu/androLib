@@ -3,6 +3,7 @@ using androLib.Items;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,7 +22,10 @@ namespace androLib.UI.GuideBook {
 		public static void ShowUI() {
 			GuidebookUserInterface?.SetState(GuideBookUI);
 			SoundEngine.PlaySound(SoundID.MenuOpen);
-		}
+			if (Debugger.IsAttached) {
+                GuideBookUI.OnInitialize();
+            }
+        }
 		public static void HideUI() {
 			GuidebookUserInterface?.SetState(null);
 			SoundEngine.PlaySound(SoundID.MenuClose);
@@ -36,7 +40,7 @@ namespace androLib.UI.GuideBook {
 		public override void PostSetupRecipes() {
 			IEnumerable<GuideBook> guideBooks = ModContent.GetContent<GuideBook>();
 			if (guideBooks.Count() > 1) {
-				//guideBooks = guideBooks.Where(g => g.ModName != AndroMod.ModName);
+				guideBooks = guideBooks.Where(g => g.ModName != AndroMod.ModName);
 				GuideBookHasEntries = true;
 			}
 
