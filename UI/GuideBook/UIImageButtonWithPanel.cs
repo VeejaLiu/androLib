@@ -16,8 +16,8 @@ namespace androLib.UI.GuideBook {
 	internal class UIImageButtonWithPanel : UIPanel {
 		private Asset<Texture2D> _texture;
 		private float _visibilityActive = 1f;
-		private float _visibilitySelected = 0.7f;
-		private float _visibilityInactive = 0.4f;
+		private float _visibilitySelected = 0.75f;
+		private float _visibilityInactive = 0.25f;
 		private Asset<Texture2D> _borderTexture;
 		private Func<bool> _isSelected;
 		private Vector2 imageSize;

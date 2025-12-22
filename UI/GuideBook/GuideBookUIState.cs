@@ -34,7 +34,8 @@ namespace androLib.UI.GuideBook {
 		public const float ImageButtonsSize = 40f;
 		public static Action ReleaseSearchBar = null;
 		public override void OnInitialize() {
-			GuideBookPanel = new DraggableUIPanel();
+			Elements.Clear();
+            GuideBookPanel = new DraggableUIPanel();
 			GuideBookPanel.SetPadding(0);
 			SetPosition();
 			GuideBookPanel.Width.Set(MainPanelWidth, 0f);
@@ -86,7 +87,7 @@ namespace androLib.UI.GuideBook {
 				panel.BackgroundColor = Color.Transparent;
 				panel.SetPadding(0);
 				guideBook.CreateGuideBook(panel);
-				AllGuideBookPanels.Add(panel);
+                AllGuideBookPanels.Add(panel);
 
 				modIconButton.OnLeftClick += (UIMouseEvent evt, UIElement listeningElement) => {
 					if (selectedGuideBookPanel == index)

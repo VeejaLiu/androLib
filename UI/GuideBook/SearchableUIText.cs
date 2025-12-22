@@ -5,7 +5,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.UI;
@@ -15,16 +17,22 @@ namespace androLib.UI.GuideBook {
 	public class SearchableUIText : UIText, ISearchableUIElement {
 		public SearchableUIText(string text, float textScale = 1, bool large = false) : base(text, textScale, large) {
 			DynamicSpriteFont dynamicSpriteFont = (large ? FontAssets.DeathText.Value : FontAssets.MouseText.Value);
-			Vector2 vector = ChatManager.GetStringSize(dynamicSpriteFont, text, new Vector2(1));
-			if (vector.X > GuideBookUIState.MainPanelWidth) {
-				IsWrapped = true;
-				Width.Precent = 1f;
-				WrappedTextBottomPadding = 0f;
-			}
+			if (large) {
+                Height.Pixels = 72 * textScale * 0.6f;
+            }
+			else {
+                Vector2 vector = ChatManager.GetStringSize(dynamicSpriteFont, text, new Vector2(1));
+                if (vector.X > GuideBookUIState.MainPanelWidth) {
+                    IsWrapped = true;
+                    Width.Precent = 1f;
+                    WrappedTextBottomPadding = 0f;
+                }
 
-			Height.Pixels = vector.Y;
+                Height.Pixels = vector.Y;
+            }
 		}
-		public override void Recalculate() {
+        
+        public override void Recalculate() {
 			CalculatedStyle parentDimensions = ((Parent == null) ? UserInterface.ActiveInstance.GetDimensions() : Parent.GetInnerDimensions());
 			if (Parent != null && Parent is UIList)
 				parentDimensions.Height = float.MaxValue;

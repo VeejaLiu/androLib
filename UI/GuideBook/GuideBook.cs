@@ -25,11 +25,11 @@ namespace androLib.UI.GuideBook {
 		protected static UIPanel sectionsPanel;
 		protected static UIPanel topicsPanel;
 		protected static UIPanel displayedTopicPanel;
-		public virtual void CreateGuideBook(UIPanel panel) => DefaultGuideBookSetuip(panel);
-		public void DefaultGuideBookSetuip(UIPanel panel) {
+		public virtual void CreateGuideBook(UIPanel panel) => DefaultGuideBookSetup(panel);
+		public void DefaultGuideBookSetup(UIPanel panel) {
 			sectionsPanel = panel;
 
-			AddSearchBar();
+			//AddSearchBar();
 
 			AddSectionButtons();
 
@@ -179,13 +179,13 @@ namespace androLib.UI.GuideBook {
 
 		protected static int selectedSection = -1;
 		protected static int selectedTopic = -1;
-		protected abstract List<(Asset<Texture2D> asset, List<(Asset<Texture2D> asset, Action<UIPanel> func)> topics)> sections { get; }
+		protected abstract List<GuideBookSection> sections { get; }
 		protected void AddSectionButtons() {
 			float nextLeft = GuideBookUIState.Spacing;
 			for (int i = 0; i < sections.Count; i++) {
-				(Asset<Texture2D> asset, List<(Asset<Texture2D> asset, Action<UIPanel> func)> topics) section = sections[i];
+                GuideBookSection section = sections[i];
 				int index = i;
-				UIImageButtonWithPanel uIImageButtonWithPanel = new(section.asset, () => index == selectedSection);
+				UIImageButtonWithPanel uIImageButtonWithPanel = new(section.Icon, () => index == selectedSection);
 				uIImageButtonWithPanel.Left.Set(nextLeft, 0f);
 				uIImageButtonWithPanel.Top.Set(GuideBookUIState.Spacing, 0f);
 				nextLeft += GuideBookUIState.ImageButtonsSize + GuideBookUIState.Spacing;
@@ -196,12 +196,21 @@ namespace androLib.UI.GuideBook {
 					DisplaySection(index);
 					SoundEngine.PlaySound(SoundID.MenuTick);
 				};
+                uIImageButtonWithPanel.OnDraw += (UIElement affectedElement) => {
+                    if (affectedElement.IsMouseHovering) {
+                        Main.hoverItemName = section.Name;
+                        Main.mouseText = true;
+                    }
+                };
 
-				sectionsPanel.Append(uIImageButtonWithPanel);
+                sectionsPanel.Append(uIImageButtonWithPanel);
 			}
 		}
-		protected void DisplaySection(int i) {
-			topicsPanel?.RemoveAllChildren();
+        protected bool DisplaySection(int i) {
+            if (i < 0 || i >= sections.Count)
+                return false;
+
+            topicsPanel?.RemoveAllChildren();
 			topicsPanel = new();
 			topicsPanel.Width.Set(GuideBookUIState.MainPanelWidth, 0f);
 			float imageButtonsSpace = GuideBookUIState.ImageButtonsSize + GuideBookUIState.Spacing * 2f;
@@ -215,14 +224,24 @@ namespace androLib.UI.GuideBook {
 			selectedSection = i;
 			AddTopicButtons();
 
-			DisplayTopic(0);
+			return DisplayTopic(0);
 		}
-		protected void AddTopicButtons() {
+        protected bool DisplaySection(string section) {
+			for (int i = 0; i < sections.Count; i++) {
+				if (sections[i].Name == section) {
+					return DisplaySection(i);
+				}
+			}
+
+			return false;
+		}
+
+        protected void AddTopicButtons() {
 			float nextTop = GuideBookUIState.Spacing;
-			for (int i = 0; i < sections[selectedSection].topics.Count; i++) {
-				(Asset<Texture2D> asset, Action<UIPanel> func) topic = sections[selectedSection].topics[i];
+			for (int i = 0; i < sections[selectedSection].Topics.Count; i++) {
+				GuideBookTopic topic = sections[selectedSection].Topics[i];
 				int index = i;
-				UIImageButtonWithPanel uIImageButtonWithPanel = new(topic.asset, () => index == selectedTopic);
+				UIImageButtonWithPanel uIImageButtonWithPanel = new(topic.Icon, () => index == selectedTopic);
 				uIImageButtonWithPanel.Left.Set(GuideBookUIState.Spacing, 0f);
 				uIImageButtonWithPanel.Top.Set(nextTop, 0f);
 				nextTop += GuideBookUIState.ImageButtonsSize + GuideBookUIState.Spacing;
@@ -233,16 +252,29 @@ namespace androLib.UI.GuideBook {
 					DisplayTopic(index);
 					SoundEngine.PlaySound(SoundID.MenuTick);
 				};
+                uIImageButtonWithPanel.OnDraw += (UIElement affectedElement) => {
+                    if (affectedElement.IsMouseHovering) {
+                        Main.hoverItemName = topic.Name;
+                        Main.mouseText = true;
+                    }
+                };
 
-				topicsPanel.Append(uIImageButtonWithPanel);
+                topicsPanel.Append(uIImageButtonWithPanel);
 			}
 		}
-		protected void DisplayTopic(int i) {
+		protected bool DisplayTopic(int i) {
+			if (selectedSection < 0 || selectedSection >= sections.Count)
+				return false;
+
+			List<GuideBookTopic> topics = sections[selectedSection].Topics;
+			if (i < 0 || i >= topics.Count)
+				return false;
+
 			displayedTopicPanel?.RemoveAllChildren();
 			displayedTopicPanel = new();
 			displayedTopicPanel.Height.Set(topicsPanel.Height.Pixels, 0f);
 			float imageButtonsSpace = GuideBookUIState.ImageButtonsSize + GuideBookUIState.Spacing * 2f;
-			displayedTopicPanel.Width.Set(topicsPanel.Width.Pixels - imageButtonsSpace, 0f);
+			displayedTopicPanel.Width.Set(topicsPanel.Width.Pixels - imageButtonsSpace - 24, 0f);
 			displayedTopicPanel.Left.Set(imageButtonsSpace, 0f);
 			displayedTopicPanel.BackgroundColor = Color.Transparent;
 			displayedTopicPanel.SetPadding(5f);
@@ -250,18 +282,71 @@ namespace androLib.UI.GuideBook {
 			sectionsPanel.Append(displayedTopicPanel);
 
 			selectedTopic = i;
-			sections[selectedSection].topics[selectedTopic].func(displayedTopicPanel);
+			topics[selectedTopic].SetupTopicPanel(displayedTopicPanel);
 			topicsPanel.Append(displayedTopicPanel);
+
+			return true;
 		}
+        protected bool DisplayTopic(string topic) {
+			List<GuideBookTopic> topics = sections[selectedSection].Topics;
+			for (int i = 0; i < topics.Count; i++) {
+				if (topics[i].Name == topic) {
+					return DisplayTopic(i);
+                }
+			}
 
-		#endregion
+			return false;
+        }
+		protected bool DisplayTopic(string section, string topic) {
+            for (int i = 0; i < sections.Count; i++) {
+				GuideBookSection gbs = sections[i];
+                if (gbs.Name == section) {
+                    for (int j = 0; j < gbs.Topics.Count; j++) {
+						GuideBookTopic gbt = gbs.Topics[j];
+						if (gbt.Name == topic) {
+							return DisplaySection(i) && DisplayTopic(j);
+						}
+					}
 
-		public virtual void Load(Mod mod) {
+					return false;
+                }
+            }
+
+            return false;
+        }
+
+        #endregion
+
+        public virtual void Load(Mod mod) {
 			
 		}
 
 		public virtual void Unload() {
 			
 		}
+	}
+	public class GuideBookSection {
+		public Asset<Texture2D> Icon;
+		public string Name;
+		public List<GuideBookTopic> Topics;
+        public GuideBookSection(string name, Asset<Texture2D> icon, List<GuideBookTopic>? topics = null) {
+			Name = name;
+			Icon = icon;
+			Topics = topics ?? [];
+        }
+		public void AddTopic(GuideBookTopic topic) {
+            Topics.Add(topic);
+        }
+    }
+	public class GuideBookTopic {
+		public Asset<Texture2D> Icon;
+		public string Name;
+
+		public Action<UIPanel> SetupTopicPanel;
+		public GuideBookTopic(string name, Asset<Texture2D> icon, Action<UIPanel> setupTopicPanel) {
+			Name = name;
+            Icon = icon;
+            SetupTopicPanel = setupTopicPanel;
+        }
 	}
 }
