@@ -168,6 +168,10 @@ Mods: {
 		}
 
 		Items: {
+			AndroLibGuideBook: {
+				// DisplayName: Andro Lib Guide Book
+				// Tooltip: ""
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Сдать все из вакуумных пакетов

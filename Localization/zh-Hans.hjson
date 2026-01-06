@@ -168,6 +168,10 @@ Mods: {
 		}
 
 		Items: {
+			AndroLibGuideBook: {
+				// DisplayName: Andro Lib Guide Book
+				// Tooltip: ""
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: 全部存放在真空袋中

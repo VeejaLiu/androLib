@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.GameContent.Creative;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameContent.UI.States;
@@ -22,14 +23,14 @@ namespace androLib.UI.GuideBook {
 	public abstract class GuideBook : ILoadable {
 		public abstract string ModName { get; }
 		public Asset<Texture2D> ModIcon => ModContent.Request<Texture2D>($"{ModName}/icon", AssetRequestMode.ImmediateLoad);
-		protected static UIPanel sectionsPanel;
-		protected static UIPanel topicsPanel;
-		protected static UIPanel displayedTopicPanel;
+		protected UIPanel sectionsPanel;
+		protected UIPanel topicsPanel;
+		protected UIPanel displayedTopicPanel;
 		public virtual void CreateGuideBook(UIPanel panel) => DefaultGuideBookSetup(panel);
 		public void DefaultGuideBookSetup(UIPanel panel) {
 			sectionsPanel = panel;
 
-			//AddSearchBar();
+			//AddSearchBar();//TODO:
 
 			AddSectionButtons();
 
@@ -324,7 +325,58 @@ namespace androLib.UI.GuideBook {
 		public virtual void Unload() {
 			
 		}
-	}
+
+        protected void AddListAndScrollbar(UIPanel topicPanel, out AM_UIList list) {
+            list = new();
+            list.Width.Set(0f, 1f);
+            list.Height.Set(0f, 1f);
+            list.ListPadding = 5f;
+            list.ManualSortMethod = (List<UIElement> elements) => { };
+            list.FilterMethod = (UIElement el) => {
+                if (_searchString == null || _searchString == "")
+                    return true;
+
+                if (el is ISearchableUIElement searchableElement) {
+                    foreach (string txt in searchableElement.SearchStrings) {
+                        if (txt.Contains(_searchString)) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }
+
+                return true;
+            };
+            topicPanel.Append(list);
+
+            UIScrollbar _scrollbar = new UIScrollbar();
+            _scrollbar.SetView(100f, 1000f);
+            _scrollbar.Height.Set(0f, 0.98f);
+            _scrollbar.HAlign = 1.03f;
+            _scrollbar.VAlign = 0.51f;
+            list.SetScrollbar(_scrollbar);
+            topicPanel.Append(_scrollbar);
+        }
+        protected static Asset<Texture2D> GetVanillaItemTexture(int itemID) {
+            Main.instance.LoadItem(itemID);
+            return TextureAssets.Item[itemID];
+        }
+        protected static Asset<Texture2D> GetModItemTexture(int itemID) {
+            return ModContent.Request<Texture2D>(
+                ItemLoader.GetItem(itemID).Texture
+            );
+        }
+        protected static SearchableUIText MakeTitle(string title) => new SearchableUIText(title, 1f, true);
+        protected static SearchableUIText MakeText(string text) => new SearchableUIText(text);
+        protected static SearchableUIText MakeTextButton(string text, Action<UIMouseEvent, UIElement> onClick) {
+            SearchableUIText panel = new(text);
+            panel.OnLeftClick += (me, e) => onClick(me, e);
+            panel.TextColor = new(255, 92, 58);
+            return panel;
+        }
+        protected static UIText MakeNewLine() => new UIText("");
+    }
 	public class GuideBookSection {
 		public Asset<Texture2D> Icon;
 		public string Name;

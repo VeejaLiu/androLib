@@ -69,7 +69,6 @@ namespace androLib.UI.GuideBook {
 			GuideBookPanel.Append(DisplayedPannel);
 		}
 		private void AddModButtons() {
-			int buttonCount = 0;
 			float nextLeft = Spacing;
 			float panelYOffset = ModIconHeight + Spacing * 2f;
 			float panelHeight = MainPanelHeight - panelYOffset;
@@ -107,7 +106,6 @@ namespace androLib.UI.GuideBook {
                 };
 
                 GuideBookPanel.Append(modIconButton);
-				buttonCount++;
 			}
 		}
 		public override void Update(GameTime gameTime) {
