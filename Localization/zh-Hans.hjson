@@ -170,20 +170,22 @@ Mods: {
 		Items: {
 		}
 
-		MagicStorageButtonsText.DepositAllFromVacuumBags: 全部存放在真空袋中
+		MagicStorageButtonsText.DepositAllFromVacuumBags: 从已选背包全部存入
 
 		StorageText: {
-			ClearTrash: 清除垃圾
-			CloseBag: 关闭袋子
+			ClearTrash: 出售未收藏物品
+			CloseBag: 关闭背包
 			DepositAll: 全部存入
-			DepositAllMagicStorage: 存入所有魔法储存
-			LootAll: 掠夺全部
+			DepositAllMagicStorage: 全部存入魔法存储
+			LootAll: 全部取出
 			QuickStack: 快速堆叠
 			Search: 搜索
-			Sort: 种类
-			Switch: 转变
-			ToggleMagicStorageDeposit: 切换魔法存储存款
-			ToggleVacuum: 切换真空
+			Sort: 整理物品
+			Switch: 背包列表
+			ToggleMagicStorageDeposit: 参与批量存入：{0}
+			ToggleVacuum: 自动收纳：{0}
+			EnabledState: 开
+			DisabledState: 关
 		}
 	}
 }

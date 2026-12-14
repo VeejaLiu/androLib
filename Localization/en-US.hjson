@@ -184,6 +184,8 @@ Mods: {
 			Switch: Switch
 			ToggleMagicStorageDeposit: Toggle Magic Storage Deposit
 			ToggleVacuum: Toggle Vacuum
+			EnabledState: On
+			DisabledState: Off
 		}
 	}
 }
