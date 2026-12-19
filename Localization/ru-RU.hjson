@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "Любой обычный самоцвет"
+			AnyRareGem: "Любой редкий самоцвет"
+			Workbenches: "Любой верстак"
+			AnyAlignedSoul: "Душа света или ночи"
+			AnyEvilBar: "Демонитовый или кримтановый слиток"
+			AnyKingSlimeEssence: "Любая эссенция Короля слизней"
+			AnyEyeOfCthulhuEssence: "Любая эссенция Глаза Ктулху"
+			AnyQueenBeeEssence: "Любая эссенция Королевы пчёл"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Любая эссенция Пожирателя миров или Мозга Ктулху"
+			AnySkeletronEssence: "Любая эссенция Скелетрона"
+			CursedFlameOrIchor: "Проклятое пламя или ихор"
+			GoldOrPlatinumBar: "Золотой или платиновый слиток"
+			AnyIronBar: "Железный или свинцовый слиток"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} внесен в черный список для {1}. Элементы можно внести в белый список, поместив их в {1} с помощью мыши."
 			AddedToWhitelist: "{0} внесен в белый список для {1}. Элементы можно внести в черный список, щелкнув их правой кнопкой мыши в {1} и удерживая клавишу Shift."
@@ -129,6 +145,11 @@ Mods: {
 						Изменение полного имени мода приведет к тому, что этот список не будет работать, и будет создан новый пустой список.
 						'''
 				}
+
+				DisplayChestIndicators: {
+					// Label: Display Chest Indicators
+					// Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,6 +189,10 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				// DisplayName: Guidebook
+				// Tooltip: Right click while in your inventory to open.
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Сдать все из вакуумных пакетов
@@ -184,6 +209,8 @@ Mods: {
 			Switch: Выключатель
 			ToggleMagicStorageDeposit: Toggle Депозит в хранилище Magic
 			ToggleVacuum: Переключить вакуум
+			// EnabledState: On
+			// DisabledState: Off
 		}
 	}
 }

@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "Qualquer gema comum"
+			AnyRareGem: "Qualquer gema rara"
+			Workbenches: "Qualquer bancada de trabalho"
+			AnyAlignedSoul: "Alma da Luz ou da Noite"
+			AnyEvilBar: "Barra de Demonita ou de Carmim"
+			AnyKingSlimeEssence: "Qualquer essência do Rei Slime"
+			AnyEyeOfCthulhuEssence: "Qualquer essência do Olho de Cthulhu"
+			AnyQueenBeeEssence: "Qualquer essência da Abelha Rainha"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Qualquer essência do Devorador de Mundos ou do Cérebro de Cthulhu"
+			AnySkeletronEssence: "Qualquer essência do Esqueletron"
+			CursedFlameOrIchor: "Chama Amaldiçoada ou Icor"
+			GoldOrPlatinumBar: "Barra de ouro ou platina"
+			AnyIronBar: "Barra de ferro ou chumbo"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} na lista negra de {1}. Os itens podem ser colocados na lista de permissões colocando-os em {1} com o mouse."
 			AddedToWhitelist: "{0} na lista de permissões para {1}. Os itens podem ser colocados na lista negra clicando com o botão direito sobre eles em {1} com a tecla shift pressionada."
@@ -129,6 +145,11 @@ Mods: {
 						Alterar o nome completo do mod impedirá que essa lista funcione e uma nova lista em branco será criada.
 						'''
 				}
+
+				DisplayChestIndicators: {
+					// Label: Display Chest Indicators
+					// Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,6 +189,10 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				// DisplayName: Guidebook
+				// Tooltip: Right click while in your inventory to open.
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Deposite tudo em sacos de vácuo
@@ -184,6 +209,8 @@ Mods: {
 			Switch: Trocar
 			ToggleMagicStorageDeposit: Alternar depósito de armazenamento mágico
 			ToggleVacuum: Alternar vácuo
+			// EnabledState: On
+			// DisabledState: Off
 		}
 	}
 }

@@ -64,7 +64,7 @@ namespace androLib.Common.Utility.PathFinders {
 
 			int opposite = PathDirectionID.GetOppositeDirection(fromDirection);
 			for (int directionID = 0; directionID < 4; directionID++) {
-				PathDirectionID.GetDirection(directionID, out int i, out int j);
+				PathDirectionID.GetDirection(directionID, out short i, out short j);
 
 				if (opposite == directionID)
 					continue;

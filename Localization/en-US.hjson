@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "Any Common Gem"
+			AnyRareGem: "Any Rare Gem"
+			Workbenches: "Any Work Bench"
+			AnyAlignedSoul: "Soul of Light or Night"
+			AnyEvilBar: "Demonite or Crimtane Bar"
+			AnyKingSlimeEssence: "Any King Slime Essence"
+			AnyEyeOfCthulhuEssence: "Any Eye of Cthulhu Essence"
+			AnyQueenBeeEssence: "Any Queen Bee Essence"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Any Eater of Worlds or Brain of Cthulhu Essence"
+			AnySkeletronEssence: "Any Skeletron Essence"
+			CursedFlameOrIchor: "Cursed Flame or Ichor"
+			GoldOrPlatinumBar: "Gold or Platinum Bar"
+			AnyIronBar: "Iron or Lead Bar"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} blacklisted for the {1}.  Items can be whitelisted by placing them into the {1} with the mouse."
 			AddedToWhitelist: "{0} whitelisted for the {1}.  Items can be blacklisted by right clicking on them in the {1} with the shift key held."
@@ -129,6 +145,11 @@ Mods: {
 						Changing the Mod Full Name will prevent that list from working and a new blank one will be made.
 						'''
 				}
+
+				DisplayChestIndicators: {
+					Label: Display Chest Indicators
+					Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,6 +189,10 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				DisplayName: Guidebook
+				Tooltip: Right click while in your inventory to open.
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Deposit All From Vacuum Bags
@@ -184,6 +209,8 @@ Mods: {
 			Switch: Switch
 			ToggleMagicStorageDeposit: Toggle Magic Storage Deposit
 			ToggleVacuum: Toggle Vacuum
+			EnabledState: On
+			DisabledState: Off
 		}
 	}
 }

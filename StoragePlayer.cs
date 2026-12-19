@@ -17,9 +17,8 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI;
 
-namespace androLib
-{
-	public class StoragePlayer : ModPlayer {
+namespace androLib {
+    public class StoragePlayer : ModPlayer {
 		public Vector2 CenterBeforeMoveUpdate = Vector2.Zero;
 		public static StoragePlayer LocalStoragePlayer => Main.LocalPlayer.GetModPlayer<StoragePlayer>();
 		public bool disableLeftShiftTrashCan = false;
@@ -134,7 +133,7 @@ namespace androLib
 			StorageManager.CanVacuumItem(new(1), Player);//Sets up all allowed Lists
 			CheckClientConfigChanged(true);
 			TA_WorldFile.OnEnterWorld();
-		}
+        }
 		public override void PreUpdateMovement() {
 			CenterBeforeMoveUpdate = Player.Center;
 		}

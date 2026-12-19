@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "Dowolny pospolity klejnot"
+			AnyRareGem: "Dowolny rzadki klejnot"
+			Workbenches: "Dowolny stół warsztatowy"
+			AnyAlignedSoul: "Dusza światła lub nocy"
+			AnyEvilBar: "Sztabka demonitu lub karmazynitu"
+			AnyKingSlimeEssence: "Dowolna esencja Króla Szlamów"
+			AnyEyeOfCthulhuEssence: "Dowolna esencja Oka Cthulhu"
+			AnyQueenBeeEssence: "Dowolna esencja Królowej Pszczół"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Dowolna esencja Pożeracza Światów lub Mózgu Cthulhu"
+			AnySkeletronEssence: "Dowolna esencja Skeletrona"
+			CursedFlameOrIchor: "Przeklęty płomień lub ichor"
+			GoldOrPlatinumBar: "Sztabka złota lub platyny"
+			AnyIronBar: "Sztabka żelaza lub ołowiu"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} na czarnej liście dla {1}. Elementy można umieścić na białej liście, umieszczając je na {1} za pomocą myszy."
 			AddedToWhitelist: "{0} na białej liście dla {1}. Elementy można umieścić na czarnej liście, klikając je prawym przyciskiem myszy w {1}, przytrzymując klawisz Shift."
@@ -129,6 +145,11 @@ Mods: {
 						Zmiana pełnej nazwy moda uniemożliwi działanie tej listy i zostanie utworzona nowa, pusta.
 						'''
 				}
+
+				DisplayChestIndicators: {
+					// Label: Display Chest Indicators
+					// Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,6 +189,10 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				// DisplayName: Guidebook
+				// Tooltip: Right click while in your inventory to open.
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Zdeponuj wszystko z worków próżniowych
@@ -184,6 +209,8 @@ Mods: {
 			Switch: Przełącznik
 			ToggleMagicStorageDeposit: Przełącz depozyt w magicznym magazynie
 			ToggleVacuum: Przełącz próżnię
+			// EnabledState: On
+			// DisabledState: Off
 		}
 	}
 }

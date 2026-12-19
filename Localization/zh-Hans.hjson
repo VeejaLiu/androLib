@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "任意普通宝石"
+			AnyRareGem: "任意稀有宝石"
+			Workbenches: "任意工作台"
+			AnyAlignedSoul: "光明之魂或暗影之魂"
+			AnyEvilBar: "魔矿锭或猩红矿锭"
+			AnyKingSlimeEssence: "任意史莱姆王精华"
+			AnyEyeOfCthulhuEssence: "任意克苏鲁之眼精华"
+			AnyQueenBeeEssence: "任意蜂王精华"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "任意世界吞噬怪或克苏鲁之脑精华"
+			AnySkeletronEssence: "任意骷髅王精华"
+			CursedFlameOrIchor: "诅咒焰或灵液"
+			GoldOrPlatinumBar: "金锭或铂金锭"
+			AnyIronBar: "铁锭或铅锭"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} 已被列入 {1} 的黑名单。可以通过用鼠标将项目放入 {1} 来将其列入白名单。"
 			AddedToWhitelist: "{0} 已列入 {1} 白名单。按住 Shift 键右键单击 {1} 中的项目可将其列入黑名单。"
@@ -129,6 +145,11 @@ Mods: {
 						更改模组全名将阻止该列表工作，并且将创建一个新的空白列表。
 						'''
 				}
+
+				DisplayChestIndicators: {
+					// Label: Display Chest Indicators
+					// Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,22 +189,28 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				// DisplayName: Guidebook
+				// Tooltip: Right click while in your inventory to open.
+			}
 		}
 
-		MagicStorageButtonsText.DepositAllFromVacuumBags: 全部存放在真空袋中
+		MagicStorageButtonsText.DepositAllFromVacuumBags: 从已选背包全部存入
 
 		StorageText: {
-			ClearTrash: 清除垃圾
-			CloseBag: 关闭袋子
+			ClearTrash: 出售未收藏物品
+			CloseBag: 关闭背包
 			DepositAll: 全部存入
-			DepositAllMagicStorage: 存入所有魔法储存
-			LootAll: 掠夺全部
+			DepositAllMagicStorage: 全部存入魔法存储
+			LootAll: 全部取出
 			QuickStack: 快速堆叠
 			Search: 搜索
-			Sort: 种类
-			Switch: 转变
-			ToggleMagicStorageDeposit: 切换魔法存储存款
-			ToggleVacuum: 切换真空
+			Sort: 整理物品
+			Switch: 背包列表
+			ToggleMagicStorageDeposit: 参与批量存入：{0}
+			ToggleVacuum: 自动收纳：{0}
+			EnabledState: 开
+			DisabledState: 关
 		}
 	}
 }

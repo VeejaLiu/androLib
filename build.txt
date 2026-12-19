@@ -1,6 +1,7 @@
 displayName = androLib
 author = andro951
-version = 1.0.7.14
+version = 1.0.7.17
 weakReferences = MagicStorage
 includeSource = true
 sortAfter = AutoTrash
+buildIgnore = AGENTS.md, .git/*

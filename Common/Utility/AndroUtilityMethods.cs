@@ -35,6 +35,7 @@ namespace androLib.Common.Utility
 
 		public static Item CSI(this int type) => ContentSamples.ItemsByType[type];
         public static Item CSI(this short type) => ContentSamples.ItemsByType[type];
+		public static Item CSI_FromItemIDOrName(this string itemIDOrName) => ContentSamples.ItemsByType[ItemID.Search.GetId(itemIDOrName.Contains("ItemID.") ? itemIDOrName[(itemIDOrName.IndexOf('.') + 1)..] : itemIDOrName)];
 		public static NPC CSNPC(this int netID) => ContentSamples.NpcsByNetId[netID];
         public static NPC CSNPC(this short netID) => ContentSamples.NpcsByNetId[netID];
 		public static void ReplaceItemWithCoins(ref Item item, int coins) {
@@ -569,9 +570,11 @@ namespace androLib.Common.Utility
 				return false;
 
 			Item item = new(itemType, stack);
-			Item[] inv = Main.chest[chest].item;
+			Item[] inv = Main.chest[chest]?.item;
+			if (inv == null)
+                return false;
 
-			return inv.Deposit(item, out int _);
+            return inv.Deposit(item, out int _);
 		}
 		public static bool Deposit(this IList<Item> inv, Item item, out int index) {
 			if (inv == null) {
@@ -593,7 +596,7 @@ namespace androLib.Common.Utility
 				return true;
 
 			index = 0;
-			while (index < inv.Count && !inv[index].IsAir) {
+			while (index < inv.Count && !inv[index].NullOrAir()) {
 				index++;
 			}
 
@@ -610,13 +613,13 @@ namespace androLib.Common.Utility
 		}
 		public static bool Restock(this IList<Item> inv, Item item, out int index) {
 			for (int i = 0; i < inv.Count; i++) {
-				Item bagItem = inv[i];
-				if (!bagItem.NullOrAir() && bagItem.type == item.type && bagItem.stack < bagItem.maxStack) {
-					if (ItemLoader.TryStackItems(bagItem, item, out _)) {
+				Item invItem = inv[i];
+				if (!invItem.NullOrAir() && invItem.type == item.type && invItem.stack < invItem.maxStack) {
+					if (ItemLoader.TryStackItems(invItem, item, out _)) {
 						if (item.stack < 1) {
 							item.TurnToAir();
 							index = i;
-							if (bagItem.stack == bagItem.maxStack)
+							if (invItem.stack == invItem.maxStack)
 								inv.DoCoins(i);
 
 							return true;
@@ -868,8 +871,7 @@ namespace androLib.Common.Utility
 		}
 		public static Point16 TilePositionToTileTopLeft(int x, int y) {
 			Tile tile = Main.tile[x, y];
-			int tileType = tile.TileType;
-			TileObjectData tileData = TileObjectData.GetTileData(tileType, 0);
+			TileObjectData tileData = TileObjectData.GetTileData(tile);
 			if (tileData == null)
 				return new(x, y);
 
@@ -877,10 +879,11 @@ namespace androLib.Common.Utility
 			int tileY = (tile.TileFrameY / 18) % tileData.Height;
 			return new(x - tileX, y - tileY);
 		}
-		/// <summary>
-		/// Only use this when using the coordinates from placing tiles.
-		/// </summary>
-		public static Point16 TileOriginToMultiTileTopLeft(int x, int y, int tileType = -1) {
+		public static Point16 TilePositionToTileTopLeft(this Point16 tilePos) => TilePositionToTileTopLeft(tilePos.X, tilePos.Y);
+        /// <summary>
+        /// Only use this when using the coordinates from placing tiles.
+        /// </summary>
+        public static Point16 TileOriginToMultiTileTopLeft(int x, int y, int tileType = -1) {
 			if (tileType == -1)
 				tileType = Main.tile[x, y].TileType;
 
@@ -916,15 +919,17 @@ namespace androLib.Common.Utility
 				}
 			}
 		}
-		public static bool TryGetChest(this Point16 topLeft, out int chest) => TryGetChest(topLeft.X, topLeft.Y, out chest);
-		public static bool TryGetChest(int x, int y, out int chestId) {
-			chestId = Chest.FindChest(x, y);
-			if (chestId > -1)
+		public static bool TryGetChest(int topLeftX, int topLeftY, out int chestNum) {
+            chestNum = Chest.FindChest(topLeftX, topLeftY);
+			if (chestNum > -1)
 				return true;
 
 			return false;
-		}
-		public static bool AnyWire(this Tile tile) => tile.BlueWire || tile.YellowWire || tile.RedWire || tile.GreenWire;
+        }
+        public static bool TryGetChest(this Point16 topLeft, out int chestNum) => TryGetChest(topLeft.X, topLeft.Y, out chestNum);
+        public static bool TryGetChestLookForTopLeft(int x, int y, out int chestNum) => TryGetChest(TilePositionToTileTopLeft(x, y), out chestNum);
+		public static bool TryGetChestLookForTopLeft(this Point16 tilePos, out int chestNum) => TryGetChest(TilePositionToTileTopLeft(tilePos), out chestNum);
+        public static bool AnyWire(this Tile tile) => tile.BlueWire || tile.YellowWire || tile.RedWire || tile.GreenWire;
 		public static bool AnyTileWireTopLeft(this Point16 topLeft) => AnyTileWireTopLeft(topLeft.X, topLeft.Y);
 		public static bool AnyTileWireTopLeft(int topLeftX, int topLeftY) {
 			int width;

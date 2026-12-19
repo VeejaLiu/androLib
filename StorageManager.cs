@@ -708,6 +708,21 @@ namespace androLib
 		private static SortedDictionary<int, int> vacuumStorageIndexesFromBagTypes = null;
 		public static List<BagUI> BagUIs = new();
 		public static List<Storage> RegisteredStorages = new();
+		public static SortedDictionary<int, Item[]> GetAllBagInventories() {
+            SortedDictionary<int, Item[]> bagInventories = [];
+            if (RegisteredStorages.Count < 1)
+				return bagInventories;
+
+            foreach (KeyValuePair<int, int> p in VacuumStorageIndexesFromBagTypes) {
+				Item[] inv = GetItems(p.Value);
+				if (inv.Length < 1)
+					continue;
+
+				bagInventories.Add(p.Key, inv);
+			}
+
+            return bagInventories;
+        }
 		public static void Load() {
 			AndroMod.OnResetGameCounter += () => ResetAllStorageTimers();
 		}

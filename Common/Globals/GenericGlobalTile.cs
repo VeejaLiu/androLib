@@ -388,7 +388,7 @@ namespace androLib.Common.Globals
 					//Get item dropped by the tile
 					if ((!forMining || TileID.Sets.Ore[type])) {
 						if (modTile != null) {
-							int itemDrop = TileLoader.GetItemDropFromTypeAndStyle(type);
+							int itemDrop = TileLoader.GetItemDropFromTypeAndStyle(tileType);
 							if (itemDrop > 0) {
 								dropItem = itemDrop;
 							}

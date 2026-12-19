@@ -5,139 +5,62 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Terraria;
+using Terraria.DataStructures;
 
 namespace androLib.Common.Utility {
-	public class DictionaryGrid<T> : IEnumerable<(int x, int y, T value)> {
-		private SortedDictionary<int, SortedDictionary<int, T>> Grid;
-		public DictionaryGrid() {
-			Grid = new();
-			Count = 0;
-		}
-		public int Count;
-		public void Add(int x, int y, T value) {
-			if (!Grid.TryGetValue(x, out SortedDictionary<int, T> yDict)) {
-				yDict = new();
-				Grid.Add(x, yDict);
-			}
+    public class DictionaryGrid<T> : IEnumerable<(Point16 point, T value)> {
+        private readonly Dictionary<Point16, T> grid = [];
+        public int Count => grid.Count;
+        public DictionaryGrid() {
 
-			yDict.Add(y, value);
-			Count++;
-		}
-		public void AddOrSet(int x, int y, T value) {
-			if (!Grid.TryGetValue(x, out SortedDictionary<int, T> yDict)) {
-				yDict = new();
-				Grid.Add(x, yDict);
-			}
+        }
+        public void Add(Point16 point, T value) => grid.Add(point, value);
+        public void Add(int x, int y, T value) => Add(new(x, y), value);
+        public bool TryAdd(Point16 point, T value) => grid.TryAdd(point, value);
+        public bool TryAdd(int x, int y, T value) => TryAdd(new(x, y), value);
+        public void Set(Point16 point, T value) => grid[point] = value;
+        public void Set(int x, int y, T value) => Set(new(x, y), value);
+        public bool TryGetValue(Point16 point, out T value) => grid.TryGetValue(point, out value);
+        public bool TryGetValue(int x, int y, out T value) => TryGetValue(new(x, y), out value);
+        public bool Contains(Point16 point) => grid.ContainsKey(point);
+        public bool Contains(int x, int y) => Contains(new(x, y));
+        public bool TryRemove(Point16 point) => grid.Remove(point);
+        public bool TryRemove(int x, int y) => TryRemove(new(x, y));
+        public void GetRandomAndRemove(out Point16 point, out T value) {
+            int i = Main.rand.Next(Count);
+            foreach (KeyValuePair<Point16, T> p in grid) {
+                if (i == 0) {
+                    point = p.Key;
+                    value = p.Value;
+                    grid.Remove(point);
+                    return;
+                }
 
-			if (yDict.AddOrSet(y, value))
-				Count++;
-		}
-		public bool TryAdd(int x, int y, T value) {
-			if (!Grid.TryGetValue(x, out SortedDictionary<int, T> yDict)) {
-				yDict = new();
-				Grid.Add(x, yDict);
-			}
+                i--;
+            }
 
-			if (yDict.TryAdd(y, value)) {
-				Count++;
-				return true;
-			}
+            throw new Exception("DictionaryGrid is empty");
+        }
+        public void GetRandomAndRemove(out short x, out short y, out T value) {
+            GetRandomAndRemove(out Point16 point, out value);
+            x = point.X;
+            y = point.Y;
+        }
+        public IEnumerable<Point16> Keys => grid.Keys;
+        public IEnumerable<T> Values => grid.Values;
+        public IEnumerator<(Point16 point, T value)> GetEnumerator() {
+            foreach (KeyValuePair<Point16, T> p in grid) {
+                yield return (p.Key, p.Value);
+            }
+        }
+        IEnumerator IEnumerable.GetEnumerator() {
+            return GetEnumerator();
+        }
 
-			return false;
-		}
-		public void Set(int x, int y, T value) => Grid[x][y] = value;
-		public bool TryGetValue(int x, int y, out T value) {
-			if (Grid.TryGetValue(x, out SortedDictionary<int, T> yDict)) {
-				if (yDict.TryGetValue(y, out value))
-					return true;
-			}
-
-			value = default;
-			return false;
-		}
-		public bool Contains(int x, int y) => Grid.TryGetValue(x, out SortedDictionary<int, T> yDict) ? yDict.ContainsKey(y) : false;
-
-		public bool TryRemove(int x, int y) {
-			if (Grid.TryGetValue(x, out SortedDictionary<int, T> yDict)) {
-				if (yDict.ContainsKey(y)) {
-					yDict.Remove(y);
-					if (yDict.Count == 0)
-						Grid.Remove(x);
-
-					Count--;
-
-					return true;
-				}
-			}
-
-			return false;
-		}
-		public T[] ToArraySingleArray() { 
-			T[] array = new T[Count];
-			int i = 0;
-			foreach (KeyValuePair<int, SortedDictionary<int, T>> p in Grid) {
-				foreach (KeyValuePair<int, T> p2 in p.Value) {
-					array[i] = p2.Value;
-					i++;
-				}
-			}
-
-			return array;
-		}
-		public void GetRandomAndRemove(out int x, out int y, out T value) {
-			int i = Main.rand.Next(Count);
-			foreach (KeyValuePair<int, SortedDictionary<int, T>> p in Grid) {
-				foreach (KeyValuePair<int, T> p2 in p.Value) {
-					if (i == 0) {
-						x = p.Key;
-						y = p2.Key;
-						value = p2.Value;
-						TryRemove(x, y);
-
-						return;
-					}
-
-					i--;
-				}
-			}
-
-			throw new Exception("DictionaryGrid is empty");
-		}
-		public IEnumerable<(int x, int y)> Keys {
-			get {
-				foreach (KeyValuePair<int, SortedDictionary<int, T>> p in Grid) {
-					foreach (KeyValuePair<int, T> p2 in p.Value) {
-						yield return (p.Key, p2.Key);
-					}
-				}
-			}
-		}
-		public IEnumerable<T> Values {
-			get {
-				foreach (KeyValuePair<int, SortedDictionary<int, T>> p in Grid) {
-					foreach (KeyValuePair<int, T> p2 in p.Value) {
-						yield return p2.Value;
-					}
-				}
-			}
-		}
-		public IEnumerator<(int x, int y, T value)> GetEnumerator() {
-			foreach (KeyValuePair<int, SortedDictionary<int, T>> p in Grid) {
-				foreach (KeyValuePair<int, T> p2 in p.Value) {
-					yield return (p.Key, p2.Key, p2.Value);
-				}
-			}
-		}
-		IEnumerator IEnumerable.GetEnumerator() {
-			return GetEnumerator();
-		}
-
-		public bool IsEmpty() => Grid.Count == 0;
-
-		public bool Any() => Grid.Count > 0;
-		public void Clear() {
-			Grid.Clear();
-			Count = 0;
-		}
-	}
+        public bool IsEmpty() => grid.Count == 0;
+        public bool Any() => grid.Count > 0;
+        public void Clear() {
+            grid.Clear();
+        }
+    }
 }

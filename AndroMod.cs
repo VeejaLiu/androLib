@@ -26,10 +26,10 @@ using androLib.Items;
 using androLib.IO;
 using androLib.Items.Interfaces;
 using Terraria.GameContent.Creative;
+using androLib.Tiles.TileEntities;
 
-namespace androLib
-{
-	public class AndroMod : Mod {
+namespace androLib {
+    public class AndroMod : Mod {
 		//public static AndroServerConfig serverConfig = ModContent.GetInstance<AndroServerConfig>();
 		public static Mod Instance = ModContent.GetInstance<AndroMod>();
 		public static AndroClientConfig clientConfig = ModContent.GetInstance<AndroClientConfig>();
@@ -83,8 +83,11 @@ namespace androLib
 		public const string terrariaAutomationsModName = "TerrariaAutomations";
 		public static Mod terrariaAutomationsMod;
 		public static bool terrariaAutomationsModEnabled = ModLoader.TryGetMod(terrariaAutomationsModName, out terrariaAutomationsMod);
+		public const string engagedSkyblockModName = "EngagedSkyblock";
+		public static Mod engagedSkyblockMod;
+        public static bool engagedSkyblockEnabled = ModLoader.TryGetMod(engagedSkyblockModName, out engagedSkyblockMod);
 
-		public static int VanillaRecipeCount = -1;
+        public static int VanillaRecipeCount = -1;
 		private enum CallID {
 			None = -1,
 
@@ -113,8 +116,15 @@ namespace androLib
 			//Default value is -1.  I check for -1, so no need to check on your end.
 			GetStorageID = 2,
 
+            //Returns a SortedDictionary<int, Item[]> of all storages
+            //int is the item type of the bag item, and Item[] is the items in that bag.
+			//I suggest calling this in ModPlayer.OnEnterWorld().  The bag inventories are
+			// stored on each player's save file, so they aren't ready until after the
+			// player has loaded.  If you call this too early, the map will be empty.
+            GetAllStorages = 3,
 
-			SetUIPosition = 100,
+
+            SetUIPosition = 100,
 			SetShouldVacuum = 101,
 		}
 		public override object Call(params object[] args) {
@@ -270,7 +280,10 @@ namespace androLib
 					StorageManager.SetShouldVacuum(modID3, shouldVacuum);
 					return true;
 
-				default:
+				case CallID.GetAllStorages:
+					return StorageManager.GetAllBagInventories();
+
+                default:
 					return -1;
 			}
 		}
@@ -279,6 +292,8 @@ namespace androLib
 			VanillaRecipeCount = Recipe.numRecipes;
 			hooks.Add(new(ItemDropDatabaseRegisterToItem, RegisterToItemDetour));
 			hooks.Add(new(ItemLoaderRightClickMethodInfo, ItemLoaderRightClickDetour));
+			TileEntityGlobalTile.RegisterHooks(hooks);
+			IsChestGlobalTile.RegisterHooks(hooks);
 			foreach (Hook hook in hooks) {
 				hook.Apply();
 			}
@@ -307,8 +322,15 @@ namespace androLib
 			MagicStorageButtonsUI.RegisterWithMasterUIManager();
 			AndroLocalizationData.RegisterSDataPackage();
 			WorldFileManager.Load();
-		}
-		public static Action<int> OnSendWorldDataToConnectingPlayer;
+            ExtractorBaseTE.ExtractorBaseTEStaticLoad();
+        }
+        public override void PostSetupContent() {
+            TileEntityGlobalTile.PostSetupContent();
+            ItemTraderTE.ItemTraderTEPostSetupContent();
+            ExtractorBaseTE.ExtractorBaseTEPostSetupContent();
+            AutoExtractinatorTE.AutoExtractinatorTEPostSetupContent();
+        }
+        public static Action<int> OnSendWorldDataToConnectingPlayer;
 		private static void On_CreativePowerManager_SyncThingsToJoiningPlayer(On_CreativePowerManager.orig_SyncThingsToJoiningPlayer orig, CreativePowerManager self, int playerIndex) {
 			orig(self, playerIndex);
 			OnSendWorldDataToConnectingPlayer?.Invoke(playerIndex);
@@ -471,8 +493,8 @@ namespace androLib
 		}
 		private delegate IItemDropRule orig_RegisterToItem(ItemDropDatabase instance, int type, IItemDropRule entry);
 		private delegate void hook_RegisterToItem(orig_RegisterToItem orig, ItemDropDatabase instance, int type, IItemDropRule entry);
-		private static readonly MethodInfo ItemDropDatabaseRegisterToItem = typeof(ItemDropDatabase).GetMethod("RegisterToItem");
-		private IItemDropRule RegisterToItemDetour(orig_RegisterToItem orig, ItemDropDatabase instance, int type, IItemDropRule entry) {
+        private static readonly MethodInfo ItemDropDatabaseRegisterToItem = typeof(ItemDropDatabase).GetMethod("RegisterToItem", [typeof(int), typeof(IItemDropRule)]);
+        private IItemDropRule RegisterToItemDetour(orig_RegisterToItem orig, ItemDropDatabase instance, int type, IItemDropRule entry) {
 			if (!StorageManager.AllBagTypesSorted.Contains(type))
 				return orig(instance, type, entry);
 
@@ -583,16 +605,30 @@ namespace androLib
 
 			return orig(player, buffType);
 		}
-		public enum AndroModPacketID {
+        public enum AndroModPacketID {
 			ItemSpaceSync,
-		}
+            ChestIndicatorInfo,
+        }
 		public override void HandlePacket(BinaryReader reader, int whoAmI) {
 			AndroModPacketID packetID = (AndroModPacketID)reader.ReadByte();
-			switch (packetID) {
-				case AndroModPacketID.ItemSpaceSync:
-					VacuumToStorageItem.ReceiveItemSpaceStatus(whoAmI, reader);
-					break;
-			}
+            if (Main.netMode == NetmodeID.Server) {
+                switch (packetID) {
+                    default:
+                        throw new Exception($"Received packet ID: {packetID}.  Not recognized.");
+                }
+            }
+            else if (Main.netMode == NetmodeID.MultiplayerClient) {
+                switch (packetID) {
+                    case AndroModPacketID.ChestIndicatorInfo:
+                        ChestIndicatorInfo.Read(reader);
+                        break;
+                    case AndroModPacketID.ItemSpaceSync:
+                        VacuumToStorageItem.ReceiveItemSpaceStatus(whoAmI, reader);
+                        break;
+                    default:
+                        throw new Exception($"Recieved packet ID: {packetID}.  Not recognized.");
+                }
+            }
 		}
 	}
 }

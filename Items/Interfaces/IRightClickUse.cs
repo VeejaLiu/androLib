@@ -12,9 +12,10 @@ using Terraria.ModLoader;
 namespace androLib.Items.Interfaces {
 	public interface IRightClickUse : ILoadable {
 		public Func<int> GetItemType { get; }
+		public bool RepeatedRightClick => true;
 		public static void Setup() {
 			foreach (IRightClickUse rightClickUse in ModContent.GetContent<IRightClickUse>()) {
-				ItemID.Sets.ItemsThatAllowRepeatedRightClick[rightClickUse.GetItemType()] = true;
+				ItemID.Sets.ItemsThatAllowRepeatedRightClick[rightClickUse.GetItemType()] = rightClickUse.RepeatedRightClick;
 			}
 		}
 
@@ -52,22 +53,20 @@ namespace androLib.Items.Interfaces {
 			On_Player.ItemCheck_Inner += On_Player_ItemCheck_Inner;
 			On_Player.TileInteractionsUse += On_Player_TileInteractionsUse;
 		}
-		private void On_Player_TileInteractionsUse(On_Player.orig_TileInteractionsUse orig, Player self, int myX, int myY) {
+        private void On_Player_TileInteractionsUse(On_Player.orig_TileInteractionsUse orig, Player self, int myX, int myY) {
 			Item item = self.HeldItem;
-			bool releaseUseTile = self.releaseUseTile;
 			if (item?.ModItem is IRightClickUse rightClickUse) {
-				if (self.controlUseTile && self.releaseUseTile && rightClickUse.PreventTileInteraction(self, item, Player.tileTargetX, Player.tileTargetY)) {
-					self.releaseUseTile = false;
-				}
+				if (self.controlUseTile && self.releaseUseTile) {
+                    if (rightClickUse.PreventTileInteraction(self, item, Player.tileTargetX, Player.tileTargetY)) {
+                        self.releaseUseTile = false;
+                    }
+                }
 			}
 
 			orig(self, myX, myY);
-
-			self.releaseUseTile = releaseUseTile;
 		}
-
 		private static void On_Player_ItemCheck_Inner(On_Player.orig_ItemCheck_Inner orig, Player self) {
-			orig(self);
+            orig(self);
 
 			if (PostUseActions != null) {
 				PostUseActions();
@@ -75,13 +74,18 @@ namespace androLib.Items.Interfaces {
 			}
 		}
 		public static Action PostUseActions;
-		public override bool? UseItem(Item item, Player player) {
+        public override bool? UseItem(Item item, Player player) {
 			if (item?.ModItem is IRightClickUse rightClickUse) {
 				if (!rightClickUse.InInteractionRange(player, item))
 					return null;
 
 				if (player.altFunctionUse == 2) {
-					return rightClickUse.OnRightClickUse(player, item, Player.tileTargetX, Player.tileTargetY);
+                    if (player.ItemUsesThisAnimation > 0) {
+						if (!rightClickUse.RepeatedRightClick)
+							return true;
+                    }
+
+                    return rightClickUse.OnRightClickUse(player, item, Player.tileTargetX, Player.tileTargetY);
 				}
 				else {
 					return rightClickUse.OnUse(player, item, Player.tileTargetX, Player.tileTargetY);

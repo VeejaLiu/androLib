@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
 
@@ -27,8 +28,9 @@ namespace androLib
 		public override void PostSetupRecipes() {
 			StorageManager.PostSetupResipes();
 			StoragePlayer.PostSetupRecipes();
-		}
-		public override void PostDrawInterface(SpriteBatch spriteBatch) {
+            IRightClickUse.Setup();
+        }
+        public override void PostDrawInterface(SpriteBatch spriteBatch) {
 			MasterUIManager.PostDrawInterface(spriteBatch);
 		}
 		private static bool printModItemName => false;
@@ -83,9 +85,9 @@ namespace androLib
 			SoundManager.Update();
 			VacuumToStorageItem.Update();
 			MasterUIManager.PostUpdateEverything();
-			IRightClickUse.Setup();
-		}
-		public struct ChanceMultiplierInfo {
+            GlobalChest.Update();
+        }
+        public struct ChanceMultiplierInfo {
 			public int Min {
 				get {
 					if (min == int.MaxValue)
@@ -184,6 +186,8 @@ namespace androLib
 		public const string AnyEvilBar = "AnyEvilBar";
 		public const string AnyIronBar = "AnyIronBar";
 		public override void AddRecipeGroups() {
+			static string GroupName(string key) => Language.GetTextValue($"Mods.androLib.RecipeGroups.{key}");
+
 			int[] commanGems = GemSets.CommonGems.ToArray();
 			int indexOfTopax = Array.IndexOf(commanGems, ItemID.Topaz);
 			if (indexOfTopax > 0) {
@@ -191,7 +195,7 @@ namespace androLib
 				commanGems[0] = ItemID.Topaz;
 			}
 			
-			RecipeGroup group = new RecipeGroup(() => AnyCommonGem.AddSpaces(), commanGems);
+			RecipeGroup group = new RecipeGroup(() => GroupName(AnyCommonGem), commanGems);
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{AnyCommonGem}", group);
 
 			int[] rareGems = GemSets.RareGems.ToArray();
@@ -201,10 +205,10 @@ namespace androLib
 				rareGems[0] = ItemID.Amber;
 			}
 
-			group = new RecipeGroup(() => AnyRareGem.AddSpaces(), rareGems);
+			group = new RecipeGroup(() => GroupName(AnyRareGem), rareGems);
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{AnyRareGem}", group);
 
-			group = new RecipeGroup(() => Workbenches.AddSpaces(), new int[] {
+			group = new RecipeGroup(() => GroupName(Workbenches), new int[] {
 				ItemID.WorkBench,
 				ItemID.BambooWorkbench,
 				ItemID.BlueDungeonWorkBench,
@@ -249,13 +253,13 @@ namespace androLib
 			});
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{Workbenches}", group);
 
-			group = new RecipeGroup(() => AnyAlignedSoul.AddSpaces(), new int[] {
+			group = new RecipeGroup(() => GroupName(AnyAlignedSoul), new int[] {
 				ItemID.SoulofLight,
 				ItemID.SoulofNight
 			});
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{AnyAlignedSoul}", group);
 
-			group = new RecipeGroup(() => AnyEvilBar.AddSpaces(), new int[] {
+			group = new RecipeGroup(() => GroupName(AnyEvilBar), new int[] {
 				ItemID.DemoniteBar,
 				ItemID.CrimtaneBar
 			});
@@ -275,7 +279,7 @@ namespace androLib
 				}
 
 				if (kingSlimeEssenceTypes.Count > 0) {
-					group = new RecipeGroup(() => StarsAboveAnyKingSlimeEssence.AddSpaces(), kingSlimeEssenceTypes.ToArray());
+					group = new RecipeGroup(() => GroupName(StarsAboveAnyKingSlimeEssence), kingSlimeEssenceTypes.ToArray());
 					RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{StarsAboveAnyKingSlimeEssence}", group);
 				}
 
@@ -292,7 +296,7 @@ namespace androLib
 				}
 
 				if (eyeOfCthulhuEssenceTypes.Count > 0) {
-					group = new RecipeGroup(() => StarsAboveAnyEyeOfCthulhuEssence.AddSpaces(), eyeOfCthulhuEssenceTypes.ToArray());
+					group = new RecipeGroup(() => GroupName(StarsAboveAnyEyeOfCthulhuEssence), eyeOfCthulhuEssenceTypes.ToArray());
 					RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{StarsAboveAnyEyeOfCthulhuEssence}", group);
 				}
 
@@ -309,7 +313,7 @@ namespace androLib
 				}
 
 				if (queenBeeEssenceTypes.Count > 0) {
-					group = new RecipeGroup(() => StarsAboveAnyQueenBeeEssence.AddSpaces(), queenBeeEssenceTypes.ToArray());
+					group = new RecipeGroup(() => GroupName(StarsAboveAnyQueenBeeEssence), queenBeeEssenceTypes.ToArray());
 					RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{StarsAboveAnyQueenBeeEssence}", group);
 				}
 
@@ -328,7 +332,7 @@ namespace androLib
 				}
 
 				if (eaterOfWorldsOrBrainOfCthulhuEssenceTypes.Count > 0) {
-					group = new RecipeGroup(() => StarsAboveAnyEaterOfWorldsOrBrainOfCthulhuEssence.AddSpaces(), eaterOfWorldsOrBrainOfCthulhuEssenceTypes.ToArray());
+					group = new RecipeGroup(() => GroupName(StarsAboveAnyEaterOfWorldsOrBrainOfCthulhuEssence), eaterOfWorldsOrBrainOfCthulhuEssenceTypes.ToArray());
 					RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{StarsAboveAnyEaterOfWorldsOrBrainOfCthulhuEssence}", group);
 				}
 
@@ -351,18 +355,18 @@ namespace androLib
 				}
 
 				if (skeletronEssenceTypes.Count > 0) {
-					group = new RecipeGroup(() => StarsAboveAnySkeletronEssence.AddSpaces(), skeletronEssenceTypes.ToArray());
+					group = new RecipeGroup(() => GroupName(StarsAboveAnySkeletronEssence), skeletronEssenceTypes.ToArray());
 					RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{StarsAboveAnySkeletronEssence}", group);
 				}
 			}
 
-			group = new RecipeGroup(() => CursedFlameOrIchor.AddSpaces(), new int[] { ItemID.CursedFlame, ItemID.Ichor });
+			group = new RecipeGroup(() => GroupName(CursedFlameOrIchor), new int[] { ItemID.CursedFlame, ItemID.Ichor });
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{CursedFlameOrIchor}", group);
 
-			group = new RecipeGroup(() => GoldOrPlatinumBar.AddSpaces(), new int[] { ItemID.GoldBar, ItemID.PlatinumBar });
+			group = new RecipeGroup(() => GroupName(GoldOrPlatinumBar), new int[] { ItemID.GoldBar, ItemID.PlatinumBar });
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{GoldOrPlatinumBar}", group);
 
-			group = new RecipeGroup(() => AnyIronBar.AddSpaces(), new int[] { ItemID.IronBar, ItemID.LeadBar });
+			group = new RecipeGroup(() => GroupName(AnyIronBar), new int[] { ItemID.IronBar, ItemID.LeadBar });
 			RecipeGroup.RegisterGroup($"{AndroMod.ModName}:{AnyIronBar}", group);
 		}
 		public static SortedDictionary<ChestID, List<DropData>> chestDrops = new();

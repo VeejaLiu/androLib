@@ -1,6 +1,22 @@
 #
 Mods: {
 	androLib: {
+		RecipeGroups: {
+			AnyCommonGem: "Beliebiger gewöhnlicher Edelstein"
+			AnyRareGem: "Beliebiger seltener Edelstein"
+			Workbenches: "Beliebige Werkbank"
+			AnyAlignedSoul: "Seele des Lichts oder der Nacht"
+			AnyEvilBar: "Dämonit- oder Crimtanbarren"
+			AnyKingSlimeEssence: "Beliebige Essenz des Schleimkönigs"
+			AnyEyeOfCthulhuEssence: "Beliebige Essenz des Auges von Cthulhu"
+			AnyQueenBeeEssence: "Beliebige Essenz der Bienenkönigin"
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Beliebige Essenz des Weltenfressers oder des Gehirns von Cthulhu"
+			AnySkeletronEssence: "Beliebige Skeletron-Essenz"
+			CursedFlameOrIchor: "Verfluchte Flamme oder Ichor"
+			GoldOrPlatinumBar: "Gold- oder Platinbarren"
+			AnyIronBar: "Eisen- oder Bleibarren"
+		}
+
 		AndroLibGameMessages: {
 			AddedToBlacklist: "{0} wurde für die {1} auf die schwarze Liste gesetzt. Elemente können auf die weiße Liste gesetzt werden, indem Sie sie mit der Maus in die {1} platzieren."
 			AddedToWhitelist: "{0} wurde für {1} auf die Whitelist gesetzt. Elemente können auf die Blacklist gesetzt werden, indem Sie bei gedrückter Umschalttaste mit der rechten Maustaste auf sie in {1} klicken."
@@ -129,6 +145,11 @@ Mods: {
 						Wenn Sie den vollständigen Mod-Namen ändern, funktioniert diese Liste nicht mehr und es wird eine neue, leere Liste erstellt.
 						'''
 				}
+
+				DisplayChestIndicators: {
+					// Label: Display Chest Indicators
+					// Tooltip: ""
+				}
 			}
 
 			ItemList: {
@@ -168,6 +189,10 @@ Mods: {
 		}
 
 		Items: {
+			Guidebook: {
+				// DisplayName: Guidebook
+				// Tooltip: Right click while in your inventory to open.
+			}
 		}
 
 		MagicStorageButtonsText.DepositAllFromVacuumBags: Bewahren Sie alles aus Vakuumbeuteln auf
@@ -184,6 +209,8 @@ Mods: {
 			Switch: Schalten
 			ToggleMagicStorageDeposit: Toggle Magisches Lagerdepot
 			ToggleVacuum: Vakuum umschalten
+			// EnabledState: On
+			// DisabledState: Off
 		}
 	}
 }

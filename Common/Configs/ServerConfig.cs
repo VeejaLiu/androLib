@@ -31,8 +31,11 @@ namespace androLib.Common.Configs
 		[Range(0, (int)byte.MaxValue)]
 		public int UITransparency;
 
-		//Storage Settings
-		[JsonIgnore]
+        [DefaultValue(true)]
+        public bool DisplayChestIndicators;
+
+        //Storage Settings
+        [JsonIgnore]
 		public const string StorageSettingsKey = "StorageSettings";
 		[Header($"$Mods.{AndroMod.ModName}.{L_ID_Tags.Configs}.{ClientConfigName}.{StorageSettingsKey}")]
 		[DefaultValue(true)]

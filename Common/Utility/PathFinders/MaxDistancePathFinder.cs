@@ -14,7 +14,7 @@ namespace androLib.Common.Utility {
 			countsAsTarget = CountsAsTarget;
 			maxDistance = MaxDistance;
 			//Create a rectangle that is either smaller than or equal to min and max limits provided, minimizing the size of PathGrid.
-			GetBoundaries(x, y, XMin, XMax, YMin, YMax, maxDistance, out int left, out int up, out int right, out int down);
+			GetBoundaries(x, y, XMin, XMax, YMin, YMax, maxDistance, out short left, out short up, out short right, out short down);
 			//If not limited by the min or max values, left will be negative maxDistance, right positive maxDistance, up negative maxDistance, down positive maxDistance.
 			int gridSizeX = -left + right + 1;
 			int gridSizeY = -up + down + 1;
@@ -110,7 +110,7 @@ namespace androLib.Common.Utility {
 			int previousOpposite = PathDirectionID.GetOppositeDirection(previousFrom);
 			List<Func<bool>> directionsToCheck = new();
 			for (int directionID = 0; directionID < 4; directionID++) {
-				PathDirectionID.GetDirection(directionID, out int i, out int j);
+				PathDirectionID.GetDirection(directionID, out short i, out short j);
 
 				if (opposite == directionID)
 					continue;
@@ -155,7 +155,7 @@ namespace androLib.Common.Utility {
 					//However, there are some situations where backtracking is the only option, so only skip the backtrack path if the
 					//	backTrackX, backTrackY position isn't the starting point and doesn't count as a path.
 					if (previousOpposite == directionIDForFunc) {
-						GetPreviousDirection(x + xStart, y + yStart, fromDirection, previousFrom, out int backTrackX, out int backTrackY);
+						GetPreviousDirection(x + xStart, y + yStart, fromDirection, previousFrom, out short backTrackX, out short backTrackY);
 						if (backTrackX == centerX && backTrackY == centerY || countsAsPath(backTrackX, backTrackY))
 							return false;
 					}

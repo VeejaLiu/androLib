@@ -207,14 +207,14 @@ namespace androLib.UI
 			sortUIIndex = MyButtonProperties.Count - 1;
 			
 			if (StorageManager.RegisteredStorages[storageID].IsVacuumBag != false) {
-				AddButton((bagUI) => bagUI.ToggleVacuum(), () => StorageTextID.ToggleVacuum.ToString().Lang(AndroMod.ModName, L_ID1.StorageText), (defaultColor) => MyStorage.ShouldVacuum ? VacuumPurple : defaultColor);
+				AddButton((bagUI) => bagUI.ToggleVacuum(), () => ToggleLabel(StorageTextID.ToggleVacuum, MyStorage.ShouldVacuum), (defaultColor) => MyStorage.ShouldVacuum ? VacuumPurple : defaultColor);
 				toggleVacuumIndex = MyButtonProperties.Count - 1;
 			}
 			
 			if (AndroMod.magicStorageEnabled) {
 				AddButton((bagUI) => MagicStorageIntegration.DepositToMagicStorage(bagUI.MyInventory.ToList()), () => StorageTextID.DepositAllMagicStorage.ToString().Lang(AndroMod.ModName, L_ID1.StorageText));
 				depositAllMagicStorageUIIndex = MyButtonProperties.Count - 1;
-				AddButton((bagUI) => MyStorage.ShouldDepositToMagicStorage = !MyStorage.ShouldDepositToMagicStorage, () => StorageTextID.ToggleMagicStorageDeposit.ToString().Lang(AndroMod.ModName, L_ID1.StorageText), (defaultColor) => MyStorage.ShouldDepositToMagicStorage ? ShouldDepositGreen : NoDepositRed);
+				AddButton((bagUI) => MyStorage.ShouldDepositToMagicStorage = !MyStorage.ShouldDepositToMagicStorage, () => ToggleLabel(StorageTextID.ToggleMagicStorageDeposit, MyStorage.ShouldDepositToMagicStorage), (defaultColor) => MyStorage.ShouldDepositToMagicStorage ? ShouldDepositGreen : NoDepositRed);
 				toggleMagicStorageDepositIndex = MyButtonProperties.Count - 1;
 			}
 		}
@@ -1176,6 +1176,12 @@ namespace androLib.UI
 				GlowHue = 0.5f;
 			}
 		}
+		private static string ToggleLabel(StorageTextID id, bool enabled) {
+			string label = id.ToString().Lang(AndroMod.ModName, L_ID1.StorageText);
+			string state = enabled ? "EnabledState" : "DisabledState";
+			return label.Replace("{0}", state.Lang(AndroMod.ModName, L_ID1.StorageText));
+		}
+
 		private void ToggleVacuum() {
 			MyStorage.ShouldVacuum = !MyStorage.ShouldVacuum;
 		}
