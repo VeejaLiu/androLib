@@ -127,29 +127,50 @@ namespace androLib.UI
 		public SortedDictionary<int, int> SelectedItemSlots => DisplayedBagUI.MySelectedItemSlots;
 		public SortedDictionary<int, int> MySelectedItemSlots { get; private set; } = new();
 		private bool displayAllBagButtons = false;
-		private static int displayAllBagButtonsCount = 0;
-		private static bool DisplayingAnyAllBagButtons => displayAllBagButtonsCount > 0;
-		private readonly static List<KeyValuePair<int, int>> AllBagButtonInfos = new();//bagItemType, StorageID
+		private static readonly List<KeyValuePair<int, int>> AllBagButtonInfos = new();
+		private static readonly Dictionary<int, int> VisibleBagTypes = new();
+
 		private static void UpdateAllBagButtonsInfo() {
-			if (!DisplayingAnyAllBagButtons)
+			var bags = StorageManager.BagUIs;
+			if (!bags.Any(bag => bag.displayAllBagButtons && bag.DisplayBagUI))
 				return;
 
-			AllBagButtonInfos.Clear();
+			// Inventory changes can happen between draws without a game tick (e.g. crafting).
+			// Match the same item types as right-click, once per shared storage.
+			VisibleBagTypes.Clear();
 			Player player = Main.LocalPlayer;
-			for (int i = 0; i < StorageManager.BagUIs.Count; i++) {
-				Storage storage = StorageManager.BagUIs[i].MyStorage;
-				if (storage.HasRequiredItemToUseStorage(player, out IList<Item> inventoryFoundIn, out int index, out _)) {
-					Item bagItem = inventoryFoundIn?[index];
-					if (!bagItem.NullOrAir()) {
-						int bagItemType = bagItem.type;
-						if (storage.ValidItemTypeGetters(out SortedSet<int> bagItemTypes) == true) {
-							if (bagItemTypes.Contains(bagItemType))
-								AllBagButtonInfos.Add(new(bagItemType, i));
-						}
-					}
+			var types = StorageManager.StorageItemTypes;
+			foreach (Item item in player.inventory) {
+				if (!item.NullOrAir() && types.TryGetValue(item.type, out int id))
+					VisibleBagTypes.TryAdd(id, item.type);
+			}
+
+			AllBagButtonInfos.Clear();
+			for (int i = 0; i < bags.Count; i++) {
+				if (!VisibleBagTypes.TryGetValue(i, out int type)) {
+					// Keep support for additional inventories and bags inside open bags.
+					if (!bags[i].MyStorage.HasRequiredItemToUseStorage(player, out var inventory, out int index, out _) ||
+						inventory == null || index < 0 || index >= inventory.Count)
+						continue;
+
+					Item item = inventory[index];
+					if (item.NullOrAir() || !types.TryGetValue(item.type, out int id) || id != i)
+						continue;
+
+					type = item.type;
+					VisibleBagTypes.Add(i, type);
 				}
+
+				AllBagButtonInfos.Add(new(type, i));
+			}
+
+			foreach (BagUI bag in bags) {
+				if (bag.displayAllBagButtons && bag.DisplayBagUI && bag.StorageID != bag.storageID &&
+					!VisibleBagTypes.ContainsKey(bag.StorageID))
+					bag.SelectBag(bag.storageID);
 			}
 		}
+
 		public bool DisplayBagUI => MyStorage.DisplayBagUI;
 
 		public BagUI(int storageID, int registeredUI_ID) {
@@ -555,8 +576,12 @@ namespace androLib.UI
 			if (!DisplayBagUI || !Main.playerInventory || drawnUIData == null)
 				return;
 
-			if (displayAllBagButtons)
+			if (displayAllBagButtons) {
+				int previous = StorageID;
 				UpdateAllBagButtons();
+				if (StorageID != previous)
+					return; // The remaining controls were drawn for the previous bag.
+			}
 
 			if (ItemSlot.ShiftInUse && (MasterUIManager.NoUIBeingHovered && DisplayedBagUI.CanBeStored(Main.HoverItem) || MasterUIManager.HovingUIByID(GetUI_ID(depositAllUIIndex)))) {
 				if (!Main.mouseItem.IsAir || Main.HoverItem.favorited || !CanShiftClickNonBagItemToBag(Main.HoverItem)) {
@@ -659,6 +684,7 @@ namespace androLib.UI
 				if (MasterUIManager.LeftMouseClicked) {
 					ToggleCollapse();
 					SoundEngine.PlaySound(SoundID.MenuTick);
+					return;
 				}
 			}
 
@@ -853,7 +879,7 @@ namespace androLib.UI
 			int storageID = StorageID;
 			for (int i = 0; i < AllBagButtonInfos.Count; i++) {
 				KeyValuePair<int, int> pair = AllBagButtonInfos[i];//bag Item type, Storage ID
-				uIImageButtonDatas.Add(new(Bag_UI_ID.BagSwitcherButtons + i, buttonLeft, buttonTop, pair.Key, () => MyStorage.SwitcherStorageID = pair.Value, storageID == pair.Value));
+				uIImageButtonDatas.Add(new(Bag_UI_ID.BagSwitcherButtons + i, buttonLeft, buttonTop, pair.Key, () => SelectBag(pair.Value), storageID == pair.Value));
 				columnNum++;
 				if (columnNum == buttonsPerRow) {
 					buttonLeft = buttonsLeft;
@@ -897,7 +923,13 @@ namespace androLib.UI
 				MainPanelClickInteractions();
 			}
 		}
+		private void SelectBag(int id) {
+			MyStorage.SwitcherStorageID = id;
+			ResetButtonScaleArray();
+		}
+
 		public void OpenBag() {
+			SelectBag(storageID);
 			ScrollPanelY = int.MinValue;
 			Main.playerInventory = true;
 			MyStorage.DisplayBagUI = true;
@@ -1193,8 +1225,12 @@ namespace androLib.UI
 		public void AddSelectedItemSlot(int selectedItemSlot, int context) => MySelectedItemSlots.TryAdd(selectedItemSlot, context);
 		private void UpdateSelectedItemSlots() {
 			Storage.SelectItemSlotFunc();
-			if (MySelectedItemSlots.Count == 1) {
-				Item selectedItem = Inventory[MySelectedItemSlots.First().Key];
+			if (SelectedItemSlots.Count == 1) {
+				int index = SelectedItemSlots.First().Key;
+				if ((uint)index >= (uint)Inventory.Length)
+					return;
+
+				Item selectedItem = Inventory[index];
 				if (selectedItem.stack < 1)
 					selectedItem.favorited = false;
 			}
@@ -1219,8 +1255,7 @@ namespace androLib.UI
 		}
 		public void ToggleCollapse() {
 			displayAllBagButtons = !displayAllBagButtons;
-			displayAllBagButtonsCount += displayAllBagButtons ? 1 : -1;
-			ResetButtonScaleArray();
+			SelectBag(storageID);
 		}
 	}
 }
