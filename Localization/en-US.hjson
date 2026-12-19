@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "Any Common Gem"
-			AnyRareGem: "Any Rare Gem"
-			Workbenches: "Any Work Bench"
-			AnyAlignedSoul: "Soul of Light or Night"
-			AnyEvilBar: "Demonite or Crimtane Bar"
-			AnyKingSlimeEssence: "Any King Slime Essence"
-			AnyEyeOfCthulhuEssence: "Any Eye of Cthulhu Essence"
-			AnyQueenBeeEssence: "Any Queen Bee Essence"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Any Eater of Worlds or Brain of Cthulhu Essence"
-			AnySkeletronEssence: "Any Skeletron Essence"
-			CursedFlameOrIchor: "Cursed Flame or Ichor"
-			GoldOrPlatinumBar: "Gold or Platinum Bar"
-			AnyIronBar: "Iron or Lead Bar"
+			AnyCommonGem: Any Common Gem
+			AnyRareGem: Any Rare Gem
+			Workbenches: Any Work Bench
+			AnyAlignedSoul: Soul of Light or Night
+			AnyEvilBar: Demonite or Crimtane Bar
+			AnyKingSlimeEssence: Any King Slime Essence
+			AnyEyeOfCthulhuEssence: Any Eye of Cthulhu Essence
+			AnyQueenBeeEssence: Any Queen Bee Essence
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: Any Eater of Worlds or Brain of Cthulhu Essence
+			AnySkeletronEssence: Any Skeletron Essence
+			CursedFlameOrIchor: Cursed Flame or Ichor
+			GoldOrPlatinumBar: Gold or Platinum Bar
+			AnyIronBar: Iron or Lead Bar
 		}
 
 		AndroLibGameMessages: {

@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "任意普通宝石"
-			AnyRareGem: "任意稀有宝石"
-			Workbenches: "任意工作台"
-			AnyAlignedSoul: "光明之魂或暗影之魂"
-			AnyEvilBar: "魔矿锭或猩红矿锭"
-			AnyKingSlimeEssence: "任意史莱姆王精华"
-			AnyEyeOfCthulhuEssence: "任意克苏鲁之眼精华"
-			AnyQueenBeeEssence: "任意蜂王精华"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "任意世界吞噬怪或克苏鲁之脑精华"
-			AnySkeletronEssence: "任意骷髅王精华"
-			CursedFlameOrIchor: "诅咒焰或灵液"
-			GoldOrPlatinumBar: "金锭或铂金锭"
-			AnyIronBar: "铁锭或铅锭"
+			AnyCommonGem: 任意普通宝石
+			AnyRareGem: 任意稀有宝石
+			Workbenches: 任意工作台
+			AnyAlignedSoul: 光明之魂或暗影之魂
+			AnyEvilBar: 魔矿锭或猩红矿锭
+			AnyKingSlimeEssence: 任意史莱姆王精华
+			AnyEyeOfCthulhuEssence: 任意克苏鲁之眼精华
+			AnyQueenBeeEssence: 任意蜂王精华
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: 任意世界吞噬怪或克苏鲁之脑精华
+			AnySkeletronEssence: 任意骷髅王精华
+			CursedFlameOrIchor: 诅咒焰或灵液
+			GoldOrPlatinumBar: 金锭或铂金锭
+			AnyIronBar: 铁锭或铅锭
 		}
 
 		AndroLibGameMessages: {

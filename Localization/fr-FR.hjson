@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "N’importe quelle gemme commune"
-			AnyRareGem: "N’importe quelle gemme rare"
-			Workbenches: "N’importe quel établi"
-			AnyAlignedSoul: "Âme de lumière ou de nuit"
-			AnyEvilBar: "Lingot de démonite ou de carmitane"
-			AnyKingSlimeEssence: "N’importe quelle essence du roi des gelées"
-			AnyEyeOfCthulhuEssence: "N’importe quelle essence de l’Œil de Cthulhu"
-			AnyQueenBeeEssence: "N’importe quelle essence de la reine des abeilles"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "N’importe quelle essence du Dévoreur des mondes ou du Cerveau de Cthulhu"
-			AnySkeletronEssence: "N’importe quelle essence de Squeletron"
-			CursedFlameOrIchor: "Flamme maudite ou ichor"
-			GoldOrPlatinumBar: "Lingot d’or ou de platine"
-			AnyIronBar: "Lingot de fer ou de plomb"
+			AnyCommonGem: N’importe quelle gemme commune
+			AnyRareGem: N’importe quelle gemme rare
+			Workbenches: N’importe quel établi
+			AnyAlignedSoul: Âme de lumière ou de nuit
+			AnyEvilBar: Lingot de démonite ou de carmitane
+			AnyKingSlimeEssence: N’importe quelle essence du roi des gelées
+			AnyEyeOfCthulhuEssence: N’importe quelle essence de l’Œil de Cthulhu
+			AnyQueenBeeEssence: N’importe quelle essence de la reine des abeilles
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: N’importe quelle essence du Dévoreur des mondes ou du Cerveau de Cthulhu
+			AnySkeletronEssence: N’importe quelle essence de Squeletron
+			CursedFlameOrIchor: Flamme maudite ou ichor
+			GoldOrPlatinumBar: Lingot d’or ou de platine
+			AnyIronBar: Lingot de fer ou de plomb
 		}
 
 		AndroLibGameMessages: {

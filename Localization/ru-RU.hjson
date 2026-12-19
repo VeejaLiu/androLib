@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "Любой обычный самоцвет"
-			AnyRareGem: "Любой редкий самоцвет"
-			Workbenches: "Любой верстак"
-			AnyAlignedSoul: "Душа света или ночи"
-			AnyEvilBar: "Демонитовый или кримтановый слиток"
-			AnyKingSlimeEssence: "Любая эссенция Короля слизней"
-			AnyEyeOfCthulhuEssence: "Любая эссенция Глаза Ктулху"
-			AnyQueenBeeEssence: "Любая эссенция Королевы пчёл"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Любая эссенция Пожирателя миров или Мозга Ктулху"
-			AnySkeletronEssence: "Любая эссенция Скелетрона"
-			CursedFlameOrIchor: "Проклятое пламя или ихор"
-			GoldOrPlatinumBar: "Золотой или платиновый слиток"
-			AnyIronBar: "Железный или свинцовый слиток"
+			AnyCommonGem: Любой обычный самоцвет
+			AnyRareGem: Любой редкий самоцвет
+			Workbenches: Любой верстак
+			AnyAlignedSoul: Душа света или ночи
+			AnyEvilBar: Демонитовый или кримтановый слиток
+			AnyKingSlimeEssence: Любая эссенция Короля слизней
+			AnyEyeOfCthulhuEssence: Любая эссенция Глаза Ктулху
+			AnyQueenBeeEssence: Любая эссенция Королевы пчёл
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: Любая эссенция Пожирателя миров или Мозга Ктулху
+			AnySkeletronEssence: Любая эссенция Скелетрона
+			CursedFlameOrIchor: Проклятое пламя или ихор
+			GoldOrPlatinumBar: Золотой или платиновый слиток
+			AnyIronBar: Железный или свинцовый слиток
 		}
 
 		AndroLibGameMessages: {

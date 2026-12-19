@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "Qualquer gema comum"
-			AnyRareGem: "Qualquer gema rara"
-			Workbenches: "Qualquer bancada de trabalho"
-			AnyAlignedSoul: "Alma da Luz ou da Noite"
-			AnyEvilBar: "Barra de Demonita ou de Carmim"
-			AnyKingSlimeEssence: "Qualquer essência do Rei Slime"
-			AnyEyeOfCthulhuEssence: "Qualquer essência do Olho de Cthulhu"
-			AnyQueenBeeEssence: "Qualquer essência da Abelha Rainha"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Qualquer essência do Devorador de Mundos ou do Cérebro de Cthulhu"
-			AnySkeletronEssence: "Qualquer essência do Esqueletron"
-			CursedFlameOrIchor: "Chama Amaldiçoada ou Icor"
-			GoldOrPlatinumBar: "Barra de ouro ou platina"
-			AnyIronBar: "Barra de ferro ou chumbo"
+			AnyCommonGem: Qualquer gema comum
+			AnyRareGem: Qualquer gema rara
+			Workbenches: Qualquer bancada de trabalho
+			AnyAlignedSoul: Alma da Luz ou da Noite
+			AnyEvilBar: Barra de Demonita ou de Carmim
+			AnyKingSlimeEssence: Qualquer essência do Rei Slime
+			AnyEyeOfCthulhuEssence: Qualquer essência do Olho de Cthulhu
+			AnyQueenBeeEssence: Qualquer essência da Abelha Rainha
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: Qualquer essência do Devorador de Mundos ou do Cérebro de Cthulhu
+			AnySkeletronEssence: Qualquer essência do Esqueletron
+			CursedFlameOrIchor: Chama Amaldiçoada ou Icor
+			GoldOrPlatinumBar: Barra de ouro ou platina
+			AnyIronBar: Barra de ferro ou chumbo
 		}
 
 		AndroLibGameMessages: {

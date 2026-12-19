@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "Dowolny pospolity klejnot"
-			AnyRareGem: "Dowolny rzadki klejnot"
-			Workbenches: "Dowolny stół warsztatowy"
-			AnyAlignedSoul: "Dusza światła lub nocy"
-			AnyEvilBar: "Sztabka demonitu lub karmazynitu"
-			AnyKingSlimeEssence: "Dowolna esencja Króla Szlamów"
-			AnyEyeOfCthulhuEssence: "Dowolna esencja Oka Cthulhu"
-			AnyQueenBeeEssence: "Dowolna esencja Królowej Pszczół"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Dowolna esencja Pożeracza Światów lub Mózgu Cthulhu"
-			AnySkeletronEssence: "Dowolna esencja Skeletrona"
-			CursedFlameOrIchor: "Przeklęty płomień lub ichor"
-			GoldOrPlatinumBar: "Sztabka złota lub platyny"
-			AnyIronBar: "Sztabka żelaza lub ołowiu"
+			AnyCommonGem: Dowolny pospolity klejnot
+			AnyRareGem: Dowolny rzadki klejnot
+			Workbenches: Dowolny stół warsztatowy
+			AnyAlignedSoul: Dusza światła lub nocy
+			AnyEvilBar: Sztabka demonitu lub karmazynitu
+			AnyKingSlimeEssence: Dowolna esencja Króla Szlamów
+			AnyEyeOfCthulhuEssence: Dowolna esencja Oka Cthulhu
+			AnyQueenBeeEssence: Dowolna esencja Królowej Pszczół
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: Dowolna esencja Pożeracza Światów lub Mózgu Cthulhu
+			AnySkeletronEssence: Dowolna esencja Skeletrona
+			CursedFlameOrIchor: Przeklęty płomień lub ichor
+			GoldOrPlatinumBar: Sztabka złota lub platyny
+			AnyIronBar: Sztabka żelaza lub ołowiu
 		}
 
 		AndroLibGameMessages: {

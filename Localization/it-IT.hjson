@@ -2,19 +2,19 @@
 Mods: {
 	androLib: {
 		RecipeGroups: {
-			AnyCommonGem: "Qualsiasi gemma comune"
-			AnyRareGem: "Qualsiasi gemma rara"
-			Workbenches: "Qualsiasi banco da lavoro"
-			AnyAlignedSoul: "Anima della luce o della notte"
-			AnyEvilBar: "Lingotto di demonite o carminite"
-			AnyKingSlimeEssence: "Qualsiasi essenza di Re Slime"
-			AnyEyeOfCthulhuEssence: "Qualsiasi essenza dell’Occhio di Cthulhu"
-			AnyQueenBeeEssence: "Qualsiasi essenza dell’Ape regina"
-			AnyEaterOfWorldsOrBrainOfCthulhuEssence: "Qualsiasi essenza del Divoratore di mondi o del Cervello di Cthulhu"
-			AnySkeletronEssence: "Qualsiasi essenza di Skeletron"
-			CursedFlameOrIchor: "Fiamma maledetta o icore"
-			GoldOrPlatinumBar: "Lingotto d’oro o di platino"
-			AnyIronBar: "Lingotto di ferro o di piombo"
+			AnyCommonGem: Qualsiasi gemma comune
+			AnyRareGem: Qualsiasi gemma rara
+			Workbenches: Qualsiasi banco da lavoro
+			AnyAlignedSoul: Anima della luce o della notte
+			AnyEvilBar: Lingotto di demonite o carminite
+			AnyKingSlimeEssence: Qualsiasi essenza di Re Slime
+			AnyEyeOfCthulhuEssence: Qualsiasi essenza dell’Occhio di Cthulhu
+			AnyQueenBeeEssence: Qualsiasi essenza dell’Ape regina
+			AnyEaterOfWorldsOrBrainOfCthulhuEssence: Qualsiasi essenza del Divoratore di mondi o del Cervello di Cthulhu
+			AnySkeletronEssence: Qualsiasi essenza di Skeletron
+			CursedFlameOrIchor: Fiamma maledetta o icore
+			GoldOrPlatinumBar: Lingotto d’oro o di platino
+			AnyIronBar: Lingotto di ferro o di piombo
 		}
 
 		AndroLibGameMessages: {
